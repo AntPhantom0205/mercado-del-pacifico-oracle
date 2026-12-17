@@ -1,0 +1,14 @@
+# Python (para el generador de datos de prueba)
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Oracle: exportaciones, bitácoras y archivos de datos que no van al repo
+*.dmp
+*.log
+*.dbf
+
+# Windows
+Thumbs.db
+desktop.ini
