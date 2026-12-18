@@ -1,8 +1,8 @@
 --admin/crear_usuario.sql
 --Crear el tablespace y un usuario para el proyecto y otro para la practica 
---para que las tablas sean Secretas se hará uso de / para que oracle te pida 
+--para que las tablas sean Secretas se hará uso de & para que oracle te pida 
 --los datos.
-select file_name from dba_data_files;
+
 show con_name;
 
 --1. Proyecto: Espacio propio
