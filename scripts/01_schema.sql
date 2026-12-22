@@ -91,3 +91,69 @@ create table productos(
 
 );
 
+create table proveedores (
+    proveedor_id number (5),
+    nombre varchar2 (80) not null,
+    tipo varchar2 (12) not null,
+    telefono varchar2 (15),
+    region_id number (3), 
+    
+    constraint proveedores_pk primary key (proveedor_id),
+    constraint proveedores_tipo_ck check (tipo in 
+    ('PESCADOR', 'COOPERATIVA', 'IMPORTADOR')),
+    
+    -- proveedores - regiones
+    constraint proveedores_region_fk
+    foreign key (region_id)
+    references regiones (region_id)
+);
+
+create table clientes(
+    cliente_id number(6), 
+    nombre varchar2(80) not null,
+    tipo varchar2(12) not null,
+    email varchar2(80),
+    telefono varchar(15),
+    fecha_registro date default sysdate not null,
+    limite_credito number(10,2),
+    
+    constraint clientes_pk primary key (cliente_id), 
+    constraint cliente_email_uk unique (email),
+    constraint cliente_tipo_ck check (tipo in ('RESTAURANTE', 'HOTEL', 'PARTICULAR')),
+    constraint cliente_limite_ck check (limite_credito >= 0)
+);
+
+--Cantidad es lo que llego. Cantidad_disponible es lo que queda por vender
+create table lotes(
+    lote_id number(8),
+    producto_id number(5) not null,
+    proveedor_id number(5) not null,
+    sucursal_id number(4) not null,
+    fecha_captura date not null,
+    fecha_ingreso timestamp default systimestamp not null,
+    fecha_vencimiento date not null,
+    cantidad number(8,2) not null,
+    cantidad_disponible number(8,2) not null,
+    costo_unitario number(10,2) not null,
+    
+    constraint lotes_pk primary key (lote_id),
+    constraint lotes_fechas_ck check (fecha_vencimiento > fecha_captura),
+    constraint lotes_cantidad_ck check (cantidad > 0),
+    constraint lotes_disponible_ck check (cantidad_disponible between 0 and cantidad),
+    constraint lotes_costo_ck check (costo_unitario > 0),
+    
+    -- lotes- producto
+    constraint lotes_producto_fk
+    foreign key (producto_id)
+    references productos(producto_id),
+    
+    -- lotes-proveedor
+    constraint lotes_proveedor_fk
+    foreign key (proveedor_id)
+    references proveedores(proveedor_id),
+    
+    -- lotes-sucursal
+    constraint lotes_sucursal_fk
+    foreign key (sucursal_id)
+    references sucursales(sucursal_id)
+);
