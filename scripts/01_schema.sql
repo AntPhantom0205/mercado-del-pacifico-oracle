@@ -157,3 +157,73 @@ create table lotes(
     foreign key (sucursal_id)
     references sucursales(sucursal_id)
 );
+
+create table pedidos(
+    pedido_id number(8),
+    cliente_id number(6) not null, 
+    empleado_id number(6) not null,
+    sucursal_id number (4) not null,
+    fecha_pedido timestamp with time zone default systimestamp not null,
+    estado varchar2(10) default 'PENDIENTE' not null,
+    
+    constraint pedidos_pk primary key (pedido_id),
+    constraint pedidos_estado_ck check 
+    (estado in ('PENDIENTE', 'PAGADO', 'ENTREGADO', 'ANULADO')),
+    
+    --Pedido - Cliente
+    constraint pedidos_cliente_fk
+    foreign key (cliente_id)
+    references clientes(cliente_id),
+    --Pedido - Empleado
+    constraint pedidos_empleado_fk 
+    foreign key (empleado_id)
+    references empleados(empleado_id),
+    --Pedido - Sucursal
+    constraint pedidos_sucursal_fk
+    foreign key (sucursal_id)
+    references sucursales(sucursal_id)
+);
+--Si se borra un pedido, se borra sus lineas
+create table detalle_pedido(
+    pedido_id number(8),
+    linea number(3),
+    lote_id number(8) not null,
+    cantidad number(8,2) not null,
+    precio_unitario number(10,2) not null,
+    descuento_pct number (3,2) default 0 not null,
+    
+    constraint detalle_pk primary key (pedido_id, linea),
+    constraint detalle_cantidad_ck check (cantidad > 0),
+    constraint detalle_precio_ck check (precio_unitario > 0),
+    constraint detalle_descuento_ck check (descuento_pct between 0 and 0.50),
+    
+    constraint detalle_pedido_fk
+    foreign key (pedido_id)
+    references pedidos (pedido_id)
+    on delete cascade,
+    
+    constraint detalle_lote_fk
+    foreign key (lote_id)
+    references lotes (lote_id)
+);
+
+-- La table de fecha_fin vacia significa que es el precio actual
+create table historial_precios (
+    producto_id number(5),
+    fecha_inicio date, 
+    fecha_fin date,
+    precio number (10,2) not null,
+    
+    constraint historial_pk primary key (producto_id, fecha_inicio),
+    constraint historial_precio_ck check (precio > 0),
+    constraint historial_fechas_ck check (fecha_fin > fecha_inicio),
+    
+    -- historialprecio - producto
+    constraint historial_producto_fk
+    foreign key (producto_id)
+    references productos (producto_id)
+);
+
+--Crear secuencia para pedidos
+create sequence seq_pedidos
+start with 1000 increment by 1 nocache;

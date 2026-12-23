@@ -25,7 +25,8 @@ En desarrollo. El esquema se está documentando por etapas.
 ## Cómo ejecutarlo
 
 1. Conectarse como SYSTEM a la base de datos conectable (PDB) y ejecutar `scripts/admin/crear_usuarios.sql`.
-2. Los scripts del esquema y los datos se agregarán en las siguientes etapas.
+2. Conectarse como `mercado_pacifico` y ejecutar `scripts/01_schema.sql` para crear las tablas.
+3. Los datos de prueba se agregarán en la siguiente etapa.
 
 ## Autor
 

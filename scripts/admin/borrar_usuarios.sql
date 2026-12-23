@@ -1,4 +1,4 @@
---admin/borrar_usuarios.sql
+ --admin/borrar_usuarios.sql
 -- deshace crear_usuarios.sql. ejecutar como system dentro de xepdb1.
 -- cuidado: borra los usuarios, sus tablas y los archivos .dbf.
 -- usar solo para empezar de cero.
