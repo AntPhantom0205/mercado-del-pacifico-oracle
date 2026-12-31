@@ -8,7 +8,7 @@ Es la primera parte de una serie. Las siguientes partes usarán esta misma base 
 
 ## Estado
 
-En desarrollo. El esquema se está documentando por etapas.
+En desarrollo. Ya están las tablas, los datos de prueba y las primeras vistas. Falta la parte de PL/SQL.
 
 ## Tecnologías
 
@@ -27,8 +27,9 @@ En desarrollo. El esquema se está documentando por etapas.
 1. Conectarse como SYSTEM a la base de datos conectable (PDB) y ejecutar `scripts/admin/crear_usuarios.sql`.
 2. Conectarse como `mercado_pacifico` y ejecutar `scripts/01_schema.sql` para crear las tablas.
 3. Con el mismo usuario, ejecutar `scripts/02_seed.sql` para cargar los datos de prueba.
+4. Ejecutar `scripts/03_vistas.sql` para crear las vistas de los reportes.
 
-Para empezar de nuevo, ejecutar `scripts/00_drop.sql` y repetir los pasos 2 y 3.
+Para empezar de nuevo, ejecutar `scripts/00_drop.sql` y repetir los pasos 2 y 4.
 
 ## Autor
 

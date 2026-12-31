@@ -1,4 +1,9 @@
--- Borrado de Tablas
+--00_drop.sql
+--Borra todas las tablas y datos para empezar de nuevo.
+--ejecutar conectado como mercado_pacifico.
+--el orden importa: primero las tablas hijas y al final los catalogos.
+
+--Borrar las tablas
 drop table historial_productos purge;
 drop table detalle_pedido purge;
 drop table lotes purge;
@@ -15,3 +20,6 @@ drop table regiones purge;
 --Borrado de secuencia
 drop sequence seq_pedidos;
 
+--Eliminar vista
+drop view v_ventas;
+drop view v_inventario;
