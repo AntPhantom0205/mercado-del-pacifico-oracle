@@ -32,3 +32,43 @@ select l.lote_id,
 from lotes l
 join sucursales s on l.sucursal_id = s.sucursal_id
 join productos p on l.producto_id = p.producto_id;
+
+
+create table demo_ventas (
+    vendedor varchar2(10),
+    sucursal varchar2(10),
+    monto    number(6)
+);
+
+-- Productos mas vendidos, en general y dentro de su categoria
+create or replace view v_ranking_productos as 
+with ventas as (
+select pr.nombre as producto, 
+       ca.nombre as categoria,
+       sum(d.cantidad * d.precio_unitario * (1 - d.descuento_pct)) as vendido
+    from detalle_pedido d 
+    join pedidos p on d.pedido_id = p.pedido_id
+    join lotes l on d.lote_id = l.lote_id
+    join productos pr on l.producto_id = pr.producto_id
+    join categorias ca on pr.categoria_id = ca.categoria_id
+    where p.estado <> 'ANULADO'
+    group by pr.producto_id, pr.nombre, ca.nombre
+)
+select producto,
+       categoria, 
+       vendido,
+       rank() over (order by vendido desc) as puesto,
+       rank() over (partition by categoria order by vendido desc) as puesto_categoria,
+       round(vendido / sum(vendido) over () * 100, 2) as procentaje
+from ventas;
+
+--Como van creciendo las ventas, en total y por sucursal
+create or replace view v_ventas_acumuladas as
+select pedido_id,
+       fecha_pedido,
+       sucursal,
+       total,
+       sum(total) over (order by fecha_pedido, pedido_id) as acumulado,
+       sum(total) over (partition by sucursal order by fecha_pedido, pedido_id)
+       as acumulado_sucursal
+from v_ventas;

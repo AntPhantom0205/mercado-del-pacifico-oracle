@@ -23,3 +23,6 @@ drop sequence seq_pedidos;
 --Eliminar vista
 drop view v_ventas;
 drop view v_inventario;
+--Con funcion Rank() Over()
+drop view v_ventas_acumuladas;
+drop view v_ranking_productos;
